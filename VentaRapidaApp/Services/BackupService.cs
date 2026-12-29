@@ -4,7 +4,7 @@ using System.Text;
 
 namespace VentaRapidaApp.Services
 {
-    internal class BackupService
+    public class BackupService
     {
     }
 }

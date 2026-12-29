@@ -34,31 +34,40 @@ public class DatabaseContext
                 return;
             }
 
+            var dbDirectory = Path.GetDirectoryName(DatabasePath);
+            if (!string.IsNullOrWhiteSpace(dbDirectory))
+            {
+                Directory.CreateDirectory(dbDirectory);
+            }
+
+            SQLitePCL.Batteries_V2.Init();
+
             _connection = new SQLiteAsyncConnection(
                 DatabasePath,
                 SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create | SQLiteOpenFlags.SharedCache);
 
             // Mejora concurrencia y estabilidad en operaciones locales
-            await _connection.ExecuteAsync("PRAGMA journal_mode=WAL;");
+            await _connection.ExecuteScalarAsync<string>("PRAGMA journal_mode=WAL;");
             await _connection.ExecuteAsync("PRAGMA foreign_keys=ON;");
 
-            await _connection.CreateTablesAsync<
-                Usuario,
-                TurnoCaja,
-                GastoOperativo,
-                Categoria,
-                Producto,
-                Insumo,
-                RecetaItem,
-                Complemento,
-                Modificador,
-                ProductoModificador,
-                Compra,
-                CompraDetalle,
-                Venta,
-                VentaDetalle,
-                LicenciaConfig
-            >();
+            await _connection.CreateTablesAsync(
+                CreateFlags.None,
+                typeof(Usuario),
+                typeof(TurnoCaja),
+                typeof(GastoOperativo),
+                typeof(Categoria),
+                typeof(Producto),
+                typeof(Insumo),
+                typeof(RecetaItem),
+                typeof(Complemento),
+                typeof(Modificador),
+                typeof(ProductoModificador),
+                typeof(Compra),
+                typeof(CompraDetalle),
+                typeof(Venta),
+                typeof(VentaDetalle),
+                typeof(LicenciaConfig)
+            );
 
             _initialized = true;
         }

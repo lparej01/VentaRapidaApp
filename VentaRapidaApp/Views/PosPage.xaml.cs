@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using VentaRapidaApp.Services;
 
 namespace VentaRapidaApp.Views;
@@ -15,6 +16,7 @@ public partial class PosPage : ContentPage
         MetodoPagoPicker.SelectedIndex = 0; // Efectivo por defecto
     }
 
+    [ActivatorUtilitiesConstructor]
     public PosPage(VentaService ventaService) : this()
     {
         _ventaService = ventaService;
@@ -49,6 +51,12 @@ public partial class PosPage : ContentPage
 
     private async void OnIrATurnoClicked(object? sender, EventArgs e)
     {
+        if (Shell.Current is not null)
+        {
+            await Shell.Current.GoToAsync("//turno");
+            return;
+        }
+
         await Navigation.PushAsync(new TurnoVivoPage());
     }
 

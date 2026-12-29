@@ -1,19 +1,21 @@
+using Microsoft.Extensions.DependencyInjection;
 using VentaRapidaApp.Services;
 
 namespace VentaRapidaApp.Views;
 
-public partial class AdminAjustesPage : ContentPage
+public partial class AdminAjustePage : ContentPage
 {
     private readonly InventarioService? _inventarioService;
     private readonly BackupService? _backupService;
     private readonly AuthService? _authService;
 
-    public AdminAjustesPage()
+    public AdminAjustePage()
     {
         InitializeComponent();
     }
 
-    public AdminAjustesPage(
+    [ActivatorUtilitiesConstructor]
+    public AdminAjustePage(
         InventarioService inventarioService,
         BackupService backupService,
         AuthService authService) : this()

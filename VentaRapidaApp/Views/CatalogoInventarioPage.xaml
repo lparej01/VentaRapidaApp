@@ -10,73 +10,370 @@
                    FontAttributes="Bold" />
 
             <!-- Selector rápido de sección -->
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
-                <Button Grid.Column="0"
-                        Text="Platos y Cat."
-                        Clicked="OnSeccionCatalogoClicked" />
-                <Button Grid.Column="1"
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                <Button x:Name="TabCategoriasBtn"
+                        Grid.Column="0"
+                        Text="Categorías"
+                        Clicked="OnSeccionCategoriasClicked" />
+                <Button x:Name="TabPlatosBtn"
+                        Grid.Column="1"
+                        Text="Platos"
+                        Clicked="OnSeccionPlatosClicked" />
+                <Button x:Name="TabInsumosBtn"
+                        Grid.Column="2"
                         Text="Insumos y Recetas"
                         Clicked="OnSeccionInventarioClicked" />
-                <Button Grid.Column="2"
+                <Button x:Name="TabExtrasBtn"
+                        Grid.Column="3"
                         Text="Extras y Modif."
                         Clicked="OnSeccionExtrasClicked" />
             </Grid>
 
-            <!-- Panel de alta / edición rápida -->
-            <Border Padding="14" StrokeThickness="1">
-                <VerticalStackLayout Spacing="10">
-                    <Label x:Name="SeccionActivaLabel"
-                           Text="Sección activa: Platos y Categorías"
-                           FontSize="16"
-                           FontAttributes="Bold" />
+            <Label x:Name="EstadoCatalogoLabel"
+                   Text=""
+                   FontAttributes="Bold"
+                   IsVisible="False" />
 
-                    <Entry x:Name="NombreItemEntry"
-                           Placeholder="Nombre (ej. Hamburguesa Doble, Pan, Salsa)" />
+            <!-- SECCIÓN 1: CATEGORÍAS -->
+            <VerticalStackLayout x:Name="PanelCategorias" Spacing="12">
+                <Border Padding="14" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="TituloFormCategoriaLabel"
+                               Text="Nueva Categoría"
+                               FontSize="16"
+                               FontAttributes="Bold" />
 
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                        <Entry Grid.Column="0"
-                               x:Name="PrecioOCantidadEntry"
-                               Placeholder="Precio o Cantidad"
-                               Keyboard="Numeric" />
-                        <Entry Grid.Column="1"
-                               x:Name="CategoriaOUnidadEntry"
-                               Placeholder="Categoría o Unidad (ej. kg, und)" />
-                    </Grid>
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Entry Grid.Column="0"
+                                   x:Name="NombreCategoriaEntry"
+                                   Placeholder="Nombre de categoría (ej. Empanadas, Jugos)" />
+                            <Entry Grid.Column="1"
+                                   x:Name="OrdenCategoriaEntry"
+                                   Placeholder="Orden (opcional)"
+                                   Keyboard="Numeric" />
+                        </Grid>
 
-                    <Button x:Name="GuardarItemButton"
-                            Text="Guardar Registro"
-                            HeightRequest="46"
-                            Clicked="OnGuardarItemClicked" />
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Switch x:Name="ActivaCategoriaSwitch" IsToggled="True" />
+                            <Label Text="Categoría activa" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
 
-                    <Label x:Name="EstadoCatalogoLabel"
-                           Text=""
-                           TextColor="ForestGreen" />
-                </VerticalStackLayout>
-            </Border>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Button Grid.Column="0"
+                                    x:Name="GuardarCategoriaBtn"
+                                    Text="Guardar Categoría"
+                                    HeightRequest="44"
+                                    Clicked="OnGuardarCategoriaClicked" />
+                            <Button Grid.Column="1"
+                                    x:Name="CancelarEdicionCategoriaBtn"
+                                    Text="Cancelar"
+                                    IsVisible="False"
+                                    Clicked="OnCancelarEdicionCategoriaClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
-            <!-- Listado de registros -->
-            <Label Text="Registros actuales"
-                   FontSize="17"
-                   FontAttributes="Bold" />
+                <Label Text="Categorías registradas" FontSize="17" FontAttributes="Bold" />
 
-            <CollectionView x:Name="ItemsCollectionView"
-                            HeightRequest="260">
-                <CollectionView.EmptyView>
-                    <Label Text="Sin registros cargados todavía."
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center" />
-                </CollectionView.EmptyView>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border Padding="10" Margin="0,4" StrokeThickness="1">
-                            <VerticalStackLayout Spacing="2">
-                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
-                                <Label Text="{Binding Detalle}" FontSize="13" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                <CollectionView x:Name="CategoriasCollectionView" HeightRequest="320">
+                    <CollectionView.EmptyView>
+                        <Label Text="Sin categorías registradas."
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Resumen}" FontSize="12" TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Text="Editar"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnEditarCategoriaClicked" />
+                                    <Button Grid.Column="2"
+                                            Text="{Binding TextoAccionEstado}"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnToggleCategoriaClicked" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- SECCIÓN 2: PLATOS / PRODUCTOS -->
+            <VerticalStackLayout x:Name="PanelPlatos" Spacing="12" IsVisible="False">
+                <Border Padding="14" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="TituloFormPlatoLabel"
+                               Text="Nuevo Plato"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Picker Grid.Column="0"
+                                    x:Name="CategoriaPlatoPicker"
+                                    Title="Categoría"
+                                    ItemDisplayBinding="{Binding Nombre}" />
+                            <Button Grid.Column="1"
+                                    Text="+ Categoría"
+                                    Clicked="OnIrANuevaCategoriaClicked" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Entry Grid.Column="0"
+                                   x:Name="NombrePlatoEntry"
+                                   Placeholder="Nombre del plato (ej. Pollo Broaster 1/4)" />
+                            <Entry Grid.Column="1"
+                                   x:Name="PrecioPlatoEntry"
+                                   Placeholder="Precio ($)"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Entry x:Name="DescripcionPlatoEntry"
+                               Placeholder="Descripción corta (opcional)" />
+
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Switch x:Name="DisponiblePlatoSwitch" IsToggled="True" />
+                            <Label Text="Disponible para venta" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Button Grid.Column="0"
+                                    x:Name="GuardarPlatoBtn"
+                                    Text="Guardar Plato"
+                                    HeightRequest="44"
+                                    Clicked="OnGuardarPlatoClicked" />
+                            <Button Grid.Column="1"
+                                    x:Name="CancelarEdicionPlatoBtn"
+                                    Text="Cancelar"
+                                    IsVisible="False"
+                                    Clicked="OnCancelarEdicionPlatoClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Platos registrados" FontSize="17" FontAttributes="Bold" />
+
+                <CollectionView x:Name="PlatosCollectionView" HeightRequest="300">
+                    <CollectionView.EmptyView>
+                        <Label Text="Sin platos cargados todavía."
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Detalle}" FontSize="13" TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Text="Editar"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnEditarPlatoClicked" />
+                                    <Button Grid.Column="2"
+                                            Text="Disp."
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnTogglePlatoClicked" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- SECCIÓN 3: INSUMOS Y RECETAS -->
+            <VerticalStackLayout x:Name="PanelInsumos" Spacing="12" IsVisible="False">
+                <Border Padding="14" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="TituloFormInsumoLabel"
+                               Text="Nuevo Insumo"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Entry Grid.Column="0"
+                                   x:Name="NombreInsumoEntry"
+                                   Placeholder="Nombre del insumo (ej. Pollo, Papa, Pan)" />
+                            <Entry Grid.Column="1"
+                                   x:Name="UnidadInsumoEntry"
+                                   Placeholder="Unidad (und, kg, g, ml)" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Entry Grid.Column="0"
+                                   x:Name="StockInsumoEntry"
+                                   Placeholder="Stock actual"
+                                   Keyboard="Numeric" />
+                            <Entry Grid.Column="1"
+                                   x:Name="StockMinimoEntry"
+                                   Placeholder="Stock mínimo"
+                                   Keyboard="Numeric" />
+                            <Entry Grid.Column="2"
+                                   x:Name="CostoInsumoEntry"
+                                   Placeholder="Costo unitario"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Button Grid.Column="0"
+                                    x:Name="GuardarInsumoBtn"
+                                    Text="Guardar Insumo"
+                                    HeightRequest="44"
+                                    Clicked="OnGuardarInsumoClicked" />
+                            <Button Grid.Column="1"
+                                    x:Name="CancelarEdicionInsumoBtn"
+                                    Text="Cancelar"
+                                    IsVisible="False"
+                                    Clicked="OnCancelarEdicionInsumoClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Receta por plato -->
+                <Border Padding="14" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Receta por Plato (descuento de stock)"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <Picker x:Name="ProductoRecetaPicker"
+                                Title="Selecciona un plato"
+                                ItemDisplayBinding="{Binding Nombre}"
+                                SelectedIndexChanged="OnProductoRecetaChanged" />
+
+                        <Grid ColumnDefinitions="2*,*,Auto" ColumnSpacing="8">
+                            <Picker Grid.Column="0"
+                                    x:Name="InsumoRecetaPicker"
+                                    Title="Insumo"
+                                    ItemDisplayBinding="{Binding Nombre}" />
+                            <Entry Grid.Column="1"
+                                   x:Name="CantidadRecetaEntry"
+                                   Placeholder="Cantidad"
+                                   Keyboard="Numeric" />
+                            <Button Grid.Column="2"
+                                    Text="Agregar"
+                                    Clicked="OnAgregarRecetaClicked" />
+                        </Grid>
+
+                        <VerticalStackLayout x:Name="RecetaItemsStack" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Resumen}"
+                                               VerticalOptions="Center" />
+                                        <Button Grid.Column="1"
+                                                Text="Quitar"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnQuitarRecetaClicked" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Insumos registrados" FontSize="17" FontAttributes="Bold" />
+
+                <CollectionView x:Name="InsumosCollectionView" HeightRequest="260">
+                    <CollectionView.EmptyView>
+                        <Label Text="Sin insumos cargados todavía."
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Detalle}" FontSize="13" TextColor="{Binding ColorStock}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Text="Editar"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnEditarInsumoClicked" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- SECCIÓN 4: COMPLEMENTOS Y MODIFICADORES -->
+            <VerticalStackLayout x:Name="PanelExtras" Spacing="12" IsVisible="False">
+                <Border Padding="14" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Nuevo Complemento o Modificador"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <Picker x:Name="TipoExtraPicker"
+                                Title="Tipo"
+                                SelectedIndexChanged="OnTipoExtraChanged">
+                            <Picker.Items>
+                                <x:String>Complemento (Extra)</x:String>
+                                <x:String>Modificador (Ej. Sin cebolla)</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Entry Grid.Column="0"
+                                   x:Name="NombreExtraEntry"
+                                   Placeholder="Nombre (ej. Queso extra, Sin salsa)" />
+                            <Entry Grid.Column="1"
+                                   x:Name="PrecioExtraEntry"
+                                   Placeholder="Precio adicional"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Entry x:Name="GrupoModificadorEntry"
+                               Placeholder="Grupo (ej. Salsas, Término, General)"
+                               IsVisible="False" />
+
+                        <Grid x:Name="InsumoExtraGrid" ColumnDefinitions="2*,*" ColumnSpacing="8">
+                            <Picker Grid.Column="0"
+                                    x:Name="InsumoExtraPicker"
+                                    Title="Insumo asociado (opcional)"
+                                    ItemDisplayBinding="{Binding Nombre}" />
+                            <Entry Grid.Column="1"
+                                   x:Name="CantidadInsumoExtraEntry"
+                                   Placeholder="Cant. descuenta"
+                                   Keyboard="Numeric" />
+                        </Grid>
+
+                        <Button Text="Guardar Extra / Modificador"
+                                HeightRequest="44"
+                                Clicked="OnGuardarExtraClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Complementos y Modificadores" FontSize="17" FontAttributes="Bold" />
+
+                <CollectionView x:Name="ExtrasCollectionView" HeightRequest="280">
+                    <CollectionView.EmptyView>
+                        <Label Text="Sin complementos ni modificadores todavía."
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                    <Label Text="{Binding Detalle}" FontSize="13" TextColor="Gray" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

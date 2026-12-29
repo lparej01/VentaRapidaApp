@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
 using VentaRapidaApp.Services;
 
@@ -19,6 +20,7 @@ public partial class CierreCajaPage : ContentPage
         InitializeComponent();
     }
 
+    [ActivatorUtilitiesConstructor]
     public CierreCajaPage(CajaService cajaService, PdfCierreService pdfCierreService) : this()
     {
         _cajaService = cajaService;

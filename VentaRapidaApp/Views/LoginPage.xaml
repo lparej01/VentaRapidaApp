@@ -2,11 +2,15 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="VentaRapidaApp.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
              Title="Acceso - VentaRapidaApp">
-    <ScrollView Padding="20">
-        <VerticalStackLayout Spacing="16" MaximumWidthRequest="420" HorizontalOptions="Center">
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="16"
+                             MaximumWidthRequest="420"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
             <Label Text="VentaRapidaApp"
-                   FontSize="28"
+                   FontSize="30"
                    FontAttributes="Bold"
                    HorizontalOptions="Center" />
             <Label Text="Ingrese su PIN para iniciar turno"
@@ -19,13 +23,26 @@
                    IsPassword="True"
                    MaxLength="6"
                    FontSize="22"
-                   HorizontalTextAlignment="Center" />
+                   HorizontalTextAlignment="Center"
+                   Completed="OnEntrarClicked" />
 
             <Button x:Name="EntrarButton"
                     Text="Entrar"
                     FontSize="18"
                     HeightRequest="52"
                     Clicked="OnEntrarClicked" />
+
+            <ActivityIndicator x:Name="CargandoIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               HorizontalOptions="Center" />
+
+            <Label x:Name="AyudaInicialLabel"
+                   Text="Primer acceso Administrador: PIN 1234"
+                   FontSize="13"
+                   TextColor="Gray"
+                   IsVisible="False"
+                   HorizontalOptions="Center" />
 
             <Label x:Name="EstadoLabel"
                    Text=""

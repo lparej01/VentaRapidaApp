@@ -3,12 +3,67 @@
     x:Class="VentaRapidaApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:VentaRapidaApp"
+    xmlns:views="clr-namespace:VentaRapidaApp.Views"
     Title="VentaRapidaApp">
 
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="18,22" Spacing="4" BackgroundColor="{StaticResource Primary}">
+            <Label Text="VentaRapidaApp"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="White" />
+            <Label x:Name="UsuarioHeaderLabel"
+                   Text="Sin sesión activa"
+                   FontSize="14"
+                   TextColor="White" />
+            <Label x:Name="RolHeaderLabel"
+                   Text=""
+                   FontSize="12"
+                   TextColor="#E2E8F0" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        x:Name="LoginItem"
+        Title="Acceso"
+        Route="login"
+        Shell.FlyoutBehavior="Disabled"
+        Shell.FlyoutItemIsVisible="False"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <FlyoutItem
+        Title="Operación"
+        FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent
+            x:Name="PosItem"
+            Title="Punto de Venta"
+            Route="pos"
+            ContentTemplate="{DataTemplate views:PosPage}" />
+        <ShellContent
+            x:Name="TurnoItem"
+            Title="Turno en Vivo"
+            Route="turno"
+            ContentTemplate="{DataTemplate views:TurnoVivoPage}" />
+        <ShellContent
+            x:Name="CierreItem"
+            Title="Cierre de Caja"
+            Route="cierre"
+            ContentTemplate="{DataTemplate views:CierreCajaPage}" />
+        <ShellContent
+            x:Name="CatalogoItem"
+            Title="Catálogo e Inventario"
+            Route="catalogo"
+            ContentTemplate="{DataTemplate views:CatalogoInventarioPage}" />
+        <ShellContent
+            x:Name="AdminItem"
+            Title="Administración y Ajustes"
+            Route="admin"
+            ContentTemplate="{DataTemplate views:AdminAjustePage}" />
+    </FlyoutItem>
+
+    <MenuItem
+        x:Name="CerrarSesionMenuItem"
+        Text="Cerrar Sesión"
+        Clicked="OnCerrarSesionClicked" />
 
 </Shell>

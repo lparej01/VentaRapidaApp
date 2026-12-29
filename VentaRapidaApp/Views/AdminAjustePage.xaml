@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="VentaRapidaApp.Views.AdminAjustesPage"
+             x:Class="VentaRapidaApp.Views.AdminAjustePage"
              Title="Administración y Ajustes">
     <ScrollView Padding="16">
         <VerticalStackLayout Spacing="14">

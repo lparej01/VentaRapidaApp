@@ -1,0 +1,32 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# .NET MAUI / Windows / Android / iOS artifacts
+AppPackages/
+BundleArtifacts/
+*.apk
+*.aab
+*.ipa
+*.msix
+*.appx
+
+# Local SQLite databases & backups
+*.db3
+*.db3-wal
+*.db3-shm
+
+# OS-generated files
+.DS_Store
+Thumbs.db

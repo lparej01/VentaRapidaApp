@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.CierreCajaPage"
+             Title="Cierre de Caja">
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Label Text="Cierre de Turno"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Resumen calculado del turno -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="InfoTurnoLabel"
+                           Text="Turno actual: Sin datos cargados"
+                           FontAttributes="Bold"
+                           FontSize="15" />
+                    <Label x:Name="MontoInicialLabel"
+                           Text="Fondo inicial: $0.00"
+                           FontSize="14" />
+                    <Label x:Name="TotalVentasLabel"
+                           Text="Ventas cobradas: $0.00"
+                           FontSize="14" />
+                    <Label x:Name="TotalGastosLabel"
+                           Text="Gastos operativos: $0.00"
+                           FontSize="14" />
+                    <Label x:Name="EfectivoEsperadoLabel"
+                           Text="Efectivo esperado en caja: $0.00"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Conteo físico y diferencia -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Conteo físico al cerrar"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="EfectivoContadoEntry"
+                           Placeholder="Efectivo contado en caja"
+                           Keyboard="Numeric"
+                           TextChanged="OnEfectivoContadoChanged" />
+
+                    <Label x:Name="DiferenciaLabel"
+                           Text="Diferencia: $0.00"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Editor x:Name="ObservacionesCierreEditor"
+                            Placeholder="Observaciones del cierre (opcional)"
+                            HeightRequest="76" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Generar PDF"
+                        HeightRequest="48"
+                        Clicked="OnGenerarPdfClicked" />
+                <Button Grid.Column="1"
+                        Text="Cerrar Turno"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        Clicked="OnCerrarTurnoClicked" />
+            </Grid>
+
+            <Label x:Name="EstadoCierreLabel"
+                   Text=""
+                   TextColor="ForestGreen" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

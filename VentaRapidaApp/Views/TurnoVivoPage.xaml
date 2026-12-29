@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.TurnoVivoPage"
+             Title="Turno en Vivo">
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Label Text="Resumen del Turno Actual"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="EstadoTurnoLabel" Text="Estado: Sin turno abierto" FontSize="16" FontAttributes="Bold" />
+                    <Label x:Name="VentasTurnoLabel" Text="Ventas del turno: $0.00" FontSize="15" />
+                    <Label x:Name="GastosTurnoLabel" Text="Gastos operativos: $0.00" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="Registrar Gasto"
+                        HeightRequest="48"
+                        Clicked="OnRegistrarGastoClicked" />
+                <Button Grid.Column="1"
+                        Text="Ir a Cierre"
+                        HeightRequest="48"
+                        Clicked="OnIrACierreClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

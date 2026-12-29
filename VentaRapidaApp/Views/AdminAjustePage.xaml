@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.AdminAjustesPage"
+             Title="Administración y Ajustes">
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Label Text="Administración y Ajustes"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Compras a proveedores / reposición de insumos -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Compras e Ingreso de Insumos"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="ProveedorCompraEntry"
+                           Placeholder="Proveedor o nota de compra" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Entry Grid.Column="0"
+                               x:Name="InsumoCompraEntry"
+                               Placeholder="Insumo" />
+                        <Grid Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="6">
+                            <Entry Grid.Column="0"
+                                   x:Name="CantidadCompraEntry"
+                                   Placeholder="Cant."
+                                   Keyboard="Numeric" />
+                            <Entry Grid.Column="1"
+                                   x:Name="CostoCompraEntry"
+                                   Placeholder="Costo"
+                                   Keyboard="Numeric" />
+                        </Grid>
+                    </Grid>
+
+                    <Button Text="Registrar Compra"
+                            HeightRequest="44"
+                            Clicked="OnRegistrarCompraClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Respaldo y restauración segura de SQLite -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Base de Datos SQLite"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Label x:Name="RutaDbLabel"
+                           Text="Estado de respaldo: sin acciones recientes"
+                           FontSize="13" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Crear Respaldo"
+                                HeightRequest="44"
+                                Clicked="OnCrearRespaldoClicked" />
+                        <Button Grid.Column="1"
+                                Text="Restaurar Respaldo"
+                                HeightRequest="44"
+                                Clicked="OnRestaurarRespaldoClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Usuarios y PIN -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Usuarios y PIN de Acceso"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="NombreUsuarioEntry"
+                           Placeholder="Nombre de usuario (ej. Cajero 1)" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Entry Grid.Column="0"
+                               x:Name="RolUsuarioEntry"
+                               Placeholder="Rol (Administrador / Cajero)" />
+                        <Entry Grid.Column="1"
+                               x:Name="PinUsuarioEntry"
+                               Placeholder="PIN (4-6 dígitos)"
+                               Keyboard="Numeric"
+                               IsPassword="True"
+                               MaxLength="6" />
+                    </Grid>
+
+                    <Button Text="Guardar Usuario / PIN"
+                            HeightRequest="44"
+                            Clicked="OnGuardarUsuarioClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Configuración editable del negocio / licencia -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ajustes del Negocio y Licencia"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="NombreNegocioEntry"
+                           Placeholder="Nombre comercial configurable" />
+
+                    <Entry x:Name="ClaveLicenciaEntry"
+                           Placeholder="Clave o estado de licencia" />
+
+                    <Button Text="Guardar Ajustes"
+                            HeightRequest="44"
+                            Clicked="OnGuardarAjustesClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="EstadoAdminLabel"
+                   Text=""
+                   TextColor="ForestGreen" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

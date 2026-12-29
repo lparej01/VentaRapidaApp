@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.PosPage"
+             Title="Punto de Venta">
+    <ScrollView Padding="14">
+        <VerticalStackLayout Spacing="12">
+            <!-- Barra superior rápida -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Label Grid.Column="0"
+                       Text="Venta Rápida"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Pendientes"
+                        Clicked="OnVerPendientesClicked" />
+                <Button Grid.Column="2"
+                        Text="Turno"
+                        Clicked="OnIrATurnoClicked" />
+            </Grid>
+
+            <!-- Categorías -->
+            <Label Text="Categorías" FontSize="15" FontAttributes="Bold" />
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout x:Name="CategoriasLayout" Spacing="8">
+                    <Button Text="Todas" Clicked="OnCategoriaClicked" />
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- Platos / Productos -->
+            <Label Text="Platos disponibles" FontSize="15" FontAttributes="Bold" />
+            <CollectionView x:Name="ProductosCollectionView" HeightRequest="190">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin platos cargados aún."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,3" StrokeThickness="1">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                    <Label Text="{Binding PrecioTexto}" FontSize="13" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1"
+                                        Text="Agregar"
+                                        Clicked="OnAgregarProductoClicked" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Pedido actual -->
+            <Border Padding="12" StrokeThickness="1">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="PedidoTituloLabel"
+                           Text="Pedido actual (0 ítems)"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <CollectionView x:Name="PedidoActualCollectionView" HeightRequest="140">
+                        <CollectionView.EmptyView>
+                            <Label Text="Agrega platos para armar el pedido."
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="0,3">
+                                    <Label Grid.Column="0" Text="{Binding ResumenLinea}" FontSize="14" />
+                                    <Label Grid.Column="1" Text="{Binding SubtotalTexto}" FontAttributes="Bold" FontSize="14" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label x:Name="TotalPedidoLabel"
+                           Text="Total: $0.00"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="End" />
+
+                    <!-- Método de pago y referencia (solo si no es efectivo) -->
+                    <Picker x:Name="MetodoPagoPicker"
+                            Title="Método de pago"
+                            SelectedIndexChanged="OnMetodoPagoChanged">
+                        <Picker.Items>
+                            <x:String>Efectivo</x:String>
+                            <x:String>Transferencia</x:String>
+                            <x:String>Pago Móvil</x:String>
+                            <x:String>Punto de Venta</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Entry x:Name="ReferenciaPagoEntry"
+                           Placeholder="Referencia de pago (requerida fuera de efectivo)"
+                           IsVisible="False" />
+
+                    <!-- Acciones principales -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="Limpiar"
+                                Clicked="OnLimpiarPedidoClicked" />
+                        <Button Grid.Column="1"
+                                Text="Dejar Pendiente"
+                                Clicked="OnGuardarPendienteClicked" />
+                        <Button Grid.Column="2"
+                                Text="Cobrar"
+                                FontAttributes="Bold"
+                                Clicked="OnCobrarClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

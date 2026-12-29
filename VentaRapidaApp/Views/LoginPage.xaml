@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.LoginPage"
+             Title="Acceso - VentaRapidaApp">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="16" MaximumWidthRequest="420" HorizontalOptions="Center">
+            <Label Text="VentaRapidaApp"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="Ingrese su PIN para iniciar turno"
+                   FontSize="15"
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="PinEntry"
+                   Placeholder="PIN (4 a 6 dígitos)"
+                   Keyboard="Numeric"
+                   IsPassword="True"
+                   MaxLength="6"
+                   FontSize="22"
+                   HorizontalTextAlignment="Center" />
+
+            <Button x:Name="EntrarButton"
+                    Text="Entrar"
+                    FontSize="18"
+                    HeightRequest="52"
+                    Clicked="OnEntrarClicked" />
+
+            <Label x:Name="EstadoLabel"
+                   Text=""
+                   TextColor="IndianRed"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

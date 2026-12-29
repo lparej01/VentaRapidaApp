@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VentaRapidaApp.Views.CatalogoInventarioPage"
+             Title="Catálogo e Inventario">
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Label Text="Catálogo e Inventario"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Selector rápido de sección -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0"
+                        Text="Platos y Cat."
+                        Clicked="OnSeccionCatalogoClicked" />
+                <Button Grid.Column="1"
+                        Text="Insumos y Recetas"
+                        Clicked="OnSeccionInventarioClicked" />
+                <Button Grid.Column="2"
+                        Text="Extras y Modif."
+                        Clicked="OnSeccionExtrasClicked" />
+            </Grid>
+
+            <!-- Panel de alta / edición rápida -->
+            <Border Padding="14" StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="SeccionActivaLabel"
+                           Text="Sección activa: Platos y Categorías"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Entry x:Name="NombreItemEntry"
+                           Placeholder="Nombre (ej. Hamburguesa Doble, Pan, Salsa)" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Entry Grid.Column="0"
+                               x:Name="PrecioOCantidadEntry"
+                               Placeholder="Precio o Cantidad"
+                               Keyboard="Numeric" />
+                        <Entry Grid.Column="1"
+                               x:Name="CategoriaOUnidadEntry"
+                               Placeholder="Categoría o Unidad (ej. kg, und)" />
+                    </Grid>
+
+                    <Button x:Name="GuardarItemButton"
+                            Text="Guardar Registro"
+                            HeightRequest="46"
+                            Clicked="OnGuardarItemClicked" />
+
+                    <Label x:Name="EstadoCatalogoLabel"
+                           Text=""
+                           TextColor="ForestGreen" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Listado de registros -->
+            <Label Text="Registros actuales"
+                   FontSize="17"
+                   FontAttributes="Bold" />
+
+            <CollectionView x:Name="ItemsCollectionView"
+                            HeightRequest="260">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin registros cargados todavía."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,4" StrokeThickness="1">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Detalle}" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
